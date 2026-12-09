@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.idea/
+.vscode/
+*.log
+*.pot
+*.mo
+.env
+keys/
+*.pem
+*.p12
+odoo_values.json
