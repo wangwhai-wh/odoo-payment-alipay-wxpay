@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payment_provider_form_alipay_wxpay" model="ir.ui.view">
+        <field name="name">payment.provider.form.alipay.wxpay</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form"/>
+        <field name="arch" type="xml">
+            <group name="provider_credentials" position="inside">
+
+                <group string="支付宝 Alipay" invisible="code != 'alipay'">
+                    <field name="alipay_checkout_mode"/>
+                    <field name="alipay_app_id"
+                           password="False"
+                           invisible="alipay_checkout_mode == 'qr_static'"
+                           required="code == 'alipay' and alipay_checkout_mode != 'qr_static'"/>
+                    <field name="alipay_private_key"
+                           password="True"
+                           invisible="alipay_checkout_mode == 'qr_static'"
+                           required="code == 'alipay' and alipay_checkout_mode != 'qr_static'"/>
+                    <field name="alipay_public_key"
+                           invisible="alipay_checkout_mode == 'qr_static'"
+                           required="code == 'alipay' and alipay_checkout_mode != 'qr_static'"/>
+                    <field name="alipay_gateway_url" invisible="alipay_checkout_mode == 'qr_static'"/>
+                </group>
+
+                <group string="微信支付 WeChat Pay" invisible="code != 'wxpay'">
+                    <field name="wxpay_checkout_mode"/>
+                    <field name="wxpay_app_id"
+                           invisible="wxpay_checkout_mode == 'qr_static'"
+                           required="code == 'wxpay' and wxpay_checkout_mode != 'qr_static'"/>
+                    <field name="wxpay_mch_id"
+                           invisible="wxpay_checkout_mode == 'qr_static'"
+                           required="code == 'wxpay' and wxpay_checkout_mode != 'qr_static'"/>
+                    <field name="wxpay_serial_no"
+                           invisible="wxpay_checkout_mode == 'qr_static'"
+                           required="code == 'wxpay' and wxpay_checkout_mode != 'qr_static'"/>
+                    <field name="wxpay_api_v3_key"
+                           password="True"
+                           invisible="wxpay_checkout_mode == 'qr_static'"
+                           required="code == 'wxpay' and wxpay_checkout_mode != 'qr_static'"/>
+                    <field name="wxpay_private_key"
+                           password="True"
+                           invisible="wxpay_checkout_mode == 'qr_static'"
+                           required="code == 'wxpay' and wxpay_checkout_mode != 'qr_static'"/>
+                    <field name="wxpay_public_key"
+                           invisible="wxpay_checkout_mode == 'qr_static'"
+                           required="code == 'wxpay' and wxpay_checkout_mode != 'qr_static'"/>
+                    <field name="wxpay_api_base_url" invisible="wxpay_checkout_mode == 'qr_static'"/>
+                </group>
+
+                <group string="静态收款码 Static QR"
+                       invisible="not (code == 'alipay' and alipay_checkout_mode == 'qr_static') and not (code == 'wxpay' and wxpay_checkout_mode == 'qr_static')">
+                    <field name="cn_static_qr_image" widget="image" class="oe_avatar"/>
+                    <field name="cn_static_qr_note"/>
+                </group>
+
+            </group>
+        </field>
+    </record>
+</odoo>
